@@ -1,0 +1,30 @@
+﻿<Page x:Class="Kursach.Pages.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F5F6F8">
+    <Grid>
+        <Border Width="410" Padding="42" Background="White" CornerRadius="8"
+                BorderBrush="#E5E7EB" BorderThickness="1" HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="База знаний" HorizontalAlignment="Center" FontSize="20"
+                           FontWeight="SemiBold" Foreground="#536FE5" Margin="0,0,0,28" />
+                <TextBlock Text="Авторизация" HorizontalAlignment="Center" FontSize="25"
+                           FontWeight="SemiBold" Foreground="#202633" Margin="0,0,0,24" />
+                <TextBlock Text="Логин" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
+                <TextBox x:Name="LoginInput" Height="42" Padding="10" FontSize="14"
+                         BorderBrush="#D1D5DB" Margin="0,0,0,16" />
+                <TextBlock Text="Пароль" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
+                <PasswordBox x:Name="PasswordInput" Height="42" Padding="10" FontSize="14"
+                             BorderBrush="#D1D5DB" Margin="0,0,0,22" />
+                <Button Content="Войти" Height="44" Background="#536FE5" Foreground="White"
+                        BorderThickness="0" FontSize="15" Click="Login_Click" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                    <TextBlock Text="Нет аккаунта?" Foreground="#6B7280" VerticalAlignment="Center" />
+                    <Button Content="Зарегистрироваться" Click="Register_Click" Background="Transparent"
+                            BorderThickness="0" Foreground="#536FE5" Padding="6,4" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

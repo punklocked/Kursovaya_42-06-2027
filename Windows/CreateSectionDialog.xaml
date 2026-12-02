@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="Kursach.Windows.CreateSectionDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="390" Background="White">
+    <StackPanel Margin="26">
+        <TextBlock Text="Создать раздел" FontSize="21" FontWeight="SemiBold" Foreground="#202633" Margin="0,0,0,18" />
+        <TextBlock Text="Название раздела" FontSize="13" Foreground="#4B5563" Margin="0,0,0,5" />
+        <TextBox x:Name="SectionNameInput" Height="42" Padding="10" BorderBrush="#D9DEE8" Margin="0,0,0,20" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Click="Cancel_Click" Height="38" Padding="14,0" Margin="0,0,8,0" Background="White" BorderBrush="#D9DEE8" />
+            <Button Content="Создать" Click="Create_Click" Height="38" Padding="18,0" Background="#536FE5" Foreground="White" BorderThickness="0" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

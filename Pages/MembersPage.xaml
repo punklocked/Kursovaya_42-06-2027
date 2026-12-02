@@ -1,0 +1,31 @@
+﻿<Page x:Class="Kursach.Pages.MembersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F5F6F8" Title="Участники">
+    <StackPanel Margin="32,26,32,28">
+        <DockPanel Margin="0,0,0,20">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                <Button Style="{StaticResource BackButtonStyle}" Click="Back_Click" Margin="0,0,12,0" VerticalAlignment="Center" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Участники комнаты — Разработка ПО" FontSize="26" FontWeight="SemiBold" Foreground="#202633" />
+                </StackPanel>
+            </StackPanel>
+            <Button Content="Пригласить участника" Click="Invite_Click" DockPanel.Dock="Right" Height="40" Padding="15,0"
+                    Background="#536FE5" Foreground="White" BorderThickness="0" />
+        </DockPanel>
+        <ItemsControl x:Name="MembersList">
+            <ItemsControl.ItemTemplate><DataTemplate>
+                <Border Background="White" BorderBrush="#E3E7EE" BorderThickness="1" CornerRadius="7" Padding="16" Margin="0,0,0,9">
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="46" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <Border Width="38" Height="38" CornerRadius="19" Background="#EEF1FF"><TextBlock Text="{Binding Initials}" Foreground="#536FE5" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="#202633" />
+                            <TextBlock Text="{Binding Role}" FontSize="12" Foreground="#778196" Margin="0,3,0,0" /></StackPanel>
+                        <ComboBox Grid.Column="2" Width="140" Height="34" SelectedValue="{Binding Role}" SelectedValuePath="Content" IsEditable="False">
+                            <ComboBoxItem Content="Администратор" /><ComboBoxItem Content="Автор" /><ComboBoxItem Content="Пользователь" />
+                        </ComboBox>
+                    </Grid>
+                </Border>
+            </DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</Page>

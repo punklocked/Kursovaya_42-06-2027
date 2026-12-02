@@ -1,0 +1,42 @@
+﻿<Page x:Class="Kursach.Pages.MyArticlesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Background="#F5F6F8" Title="Мои статьи">
+    <Grid Margin="28,25,28,25">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,18">
+            <TextBlock Text="Мои статьи" FontSize="26" FontWeight="SemiBold" Foreground="#202633" VerticalAlignment="Center" />
+            <Button Content="＋ Создать статью" Click="CreateArticle_Click" DockPanel.Dock="Right" Width="145" Height="32"
+                    Padding="8,0" FontSize="13" MinWidth="0" Background="#536FE5" Foreground="White" BorderThickness="0" />
+        </DockPanel>
+        <TextBox x:Name="SearchInput" Grid.Row="1" Height="40" Width="330" HorizontalAlignment="Left" Padding="11"
+                 md:HintAssist.Hint="Поиск статей" ToolTip="Поиск статей" TextChanged="Search_TextChanged"
+                 BorderBrush="#D9DEE8" Background="White" Margin="0,0,0,16" />
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="210" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="White" BorderBrush="#E3E7EE" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,18,0">
+                <StackPanel><TextBlock Text="Разделы" FontSize="16" FontWeight="SemiBold" Foreground="#202633" Margin="0,0,0,12" />
+                    <ListBox x:Name="SectionsList" SelectionChanged="Section_SelectionChanged" BorderThickness="0" Background="Transparent"
+                             ItemContainerStyle="{StaticResource SectionListBoxItemStyle}" /></StackPanel>
+            </Border>
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl x:Name="ArticlesList" HorizontalAlignment="Stretch">
+                    <ItemsControl.ItemTemplate><DataTemplate>
+                        <Button Tag="{Binding}" Click="OpenArticle_Click" Padding="16" Margin="0,0,0,10"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center"
+                                MinHeight="78" Background="{DynamicResource Theme.Surface}" BorderBrush="{DynamicResource Theme.Border}">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel><TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Theme.Text.Primary}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Summary}" FontSize="13" Foreground="{DynamicResource Theme.Text.Muted}" Margin="0,5,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Right"><TextBlock Text="{Binding Author}" FontSize="12" Foreground="{DynamicResource Theme.Text.Secondary}" />
+                                    <TextBlock Text="{Binding Date}" FontSize="12" Foreground="{DynamicResource Theme.Text.Muted}" Margin="0,4,0,0" /></StackPanel>
+                            </Grid>
+                        </Button>
+                    </DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

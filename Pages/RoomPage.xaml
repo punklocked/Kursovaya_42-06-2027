@@ -1,0 +1,83 @@
+﻿<Page x:Class="Kursach.Pages.RoomPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Background="#F5F6F8" Title="Разделы комнаты">
+    <Grid Margin="28,24,28,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0,0,0,22" LastChildFill="False">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                <Button Style="{StaticResource BackButtonStyle}" Click="Back_Click" Margin="0,0,12,0" VerticalAlignment="Center" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="RoomTitle" Text="Разработка ПО" FontSize="26" FontWeight="SemiBold" Foreground="#202633" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                <Button Content="Участники" Click="Members_Click" Height="40" Padding="14,0" Margin="0,0,8,0" Background="White" BorderBrush="#D9DEE8" />
+                <Button Content="＋ Статья" Click="CreateArticle_Click" Height="40" Padding="14,0" Background="#536FE5" Foreground="White" BorderThickness="0" />
+                <Button x:Name="MoreActionsButton" Content="⋯" Click="MoreActions_Click" Height="40" Width="42" FontSize="20" Margin="8,0,0,0"
+                        Background="White" BorderBrush="#D9DEE8" ToolTip="Дополнительные действия">
+                    <Button.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Удалить комнату" Click="DeleteRoom_Click" />
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+            </StackPanel>
+        </DockPanel>
+        <TextBox x:Name="SearchInput" Grid.Row="1" Height="40" Width="330" HorizontalAlignment="Left"
+                 Padding="11" FontSize="14" md:HintAssist.Hint="Поиск статей" ToolTip="Поиск статей" TextChanged="Search_TextChanged"
+                 BorderBrush="#D9DEE8" Background="White" Margin="0,0,0,18" />
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="210" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="White" BorderBrush="#E3E7EE" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,18,0">
+                <StackPanel>
+                    <TextBlock Text="Разделы" FontSize="16" FontWeight="SemiBold" Foreground="#202633" Margin="0,0,0,12" />
+                    <ListBox x:Name="SectionsList" SelectionChanged="Section_SelectionChanged" BorderThickness="0"
+                             Background="Transparent" Foreground="#4B5563" ItemContainerStyle="{StaticResource SectionListBoxItemStyle}" />
+                    <Button Content="＋ Создать раздел" Click="CreateSection_Click" Margin="0,16,0,0" Height="36"
+                            Background="#F0F3FF" Foreground="#536FE5" BorderThickness="0" />
+                    <Button Content="Удалить раздел" Click="DeleteSection_Click" Margin="0,7,0,0" Height="34"
+                            Background="White" Foreground="#B54747" BorderBrush="#E3E7EE" />
+                </StackPanel>
+            </Border>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <TextBlock x:Name="SectionTitle" Grid.Row="0" Text="Статьи в разделе" FontSize="19" FontWeight="SemiBold"
+                           Foreground="#202633" Margin="2,0,0,12" />
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl x:Name="ArticlesList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Tag="{Binding}" Click="OpenArticle_Click" Padding="16" Margin="0,0,0,10"
+                                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center"
+                                         Background="{DynamicResource Theme.Surface}" BorderBrush="{DynamicResource Theme.Border}" MinHeight="84">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="140" /></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" HorizontalAlignment="Stretch">
+                                            <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Theme.Text.Primary}"
+                                                       TextAlignment="Left" TextWrapping="Wrap" LineHeight="20" />
+                                            <TextBlock Text="{Binding Summary}" FontSize="13" Foreground="{DynamicResource Theme.Text.Muted}" Margin="0,5,12,0"
+                                                       TextAlignment="Left" TextWrapping="Wrap" LineHeight="18" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Author}" FontSize="12" Foreground="{DynamicResource Theme.Text.Secondary}" HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding Date}" FontSize="12" Foreground="{DynamicResource Theme.Text.Muted}" Margin="0,4,0,0" HorizontalAlignment="Right" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

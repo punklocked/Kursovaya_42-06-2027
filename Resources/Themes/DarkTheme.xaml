@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Theme.Background" Color="#171A21" />
+    <SolidColorBrush x:Key="Theme.Surface" Color="#222731" />
+    <SolidColorBrush x:Key="Theme.Surface.Subtle" Color="#282D37" />
+    <SolidColorBrush x:Key="Theme.Selection" Color="#303B50" />
+    <SolidColorBrush x:Key="Theme.Text.Primary" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="Theme.Text.Secondary" Color="#D1D5DB" />
+    <SolidColorBrush x:Key="Theme.Text.Muted" Color="#A6ADBB" />
+    <SolidColorBrush x:Key="Theme.Border" Color="#343A46" />
+    <SolidColorBrush x:Key="Theme.OnAccent" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Theme.Danger.Background" Color="#34272A" />
+    <SolidColorBrush x:Key="Theme.Danger.Text" Color="#F2A5A5" />
+    <SolidColorBrush x:Key="Theme.Danger.Border" Color="#744444" />
+    <SolidColorBrush x:Key="PopupBackgroundBrush" Color="#222731" />
+    <SolidColorBrush x:Key="PopupForegroundBrush" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="PopupHighlightBrush" Color="#303B50" />
+</ResourceDictionary>
