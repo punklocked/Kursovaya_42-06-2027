@@ -13,16 +13,18 @@
                            FontWeight="SemiBold" Foreground="#202633" Margin="0,0,0,24" />
                 <TextBlock Text="Логин" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
                 <TextBox x:Name="LoginInput" Height="42" Padding="10" FontSize="14"
-                         BorderBrush="#D1D5DB" Margin="0,0,0,16" />
+                         CaretBrush="{DynamicResource Theme.Text.Primary}" BorderBrush="#D1D5DB" Margin="0,0,0,16" />
                 <TextBlock Text="Пароль" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
                 <PasswordBox x:Name="PasswordInput" Height="42" Padding="10" FontSize="14"
-                             BorderBrush="#D1D5DB" Margin="0,0,0,22" />
-                <Button Content="Войти" Height="44" Background="#536FE5" Foreground="White"
-                        BorderThickness="0" FontSize="15" Click="Login_Click" />
+                             CaretBrush="{DynamicResource Theme.Text.Primary}" BorderBrush="#D1D5DB"
+                             VerticalContentAlignment="Center" Margin="0,0,0,22" />
+                <Button Content="Войти" Height="44" FontSize="15" Click="Login_Click"
+                        Style="{StaticResource PrimaryActionButtonStyle}" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
                     <TextBlock Text="Нет аккаунта?" Foreground="#6B7280" VerticalAlignment="Center" />
-                    <Button Content="Зарегистрироваться" Click="Register_Click" Background="Transparent"
-                            BorderThickness="0" Foreground="#536FE5" Padding="6,4" />
+                    <Button Click="Register_Click" Style="{StaticResource TextActionButtonStyle}">
+                        <TextBlock Text="Зарегистрироваться" Foreground="#536FE5" />
+                    </Button>
                 </StackPanel>
             </StackPanel>
         </Border>

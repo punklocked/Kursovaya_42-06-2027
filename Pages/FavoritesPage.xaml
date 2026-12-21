@@ -17,9 +17,13 @@
                             MinHeight="84" Background="{DynamicResource Theme.Surface}" BorderBrush="{DynamicResource Theme.Border}">
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <StackPanel><TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Theme.Text.Primary}" TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding Summary}" FontSize="13" Foreground="{DynamicResource Theme.Text.Muted}" Margin="0,5,0,0" TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding Section}" FontSize="12" Foreground="#536FE5" Margin="0,8,0,0" /></StackPanel>
-                            <TextBlock Grid.Column="1" Text="{Binding Date}" FontSize="12" Foreground="{DynamicResource Theme.Text.Muted}" VerticalAlignment="Top" />
+                                <TextBlock Text="{Binding Summary}" FontSize="13" Foreground="{DynamicResource Theme.Text.Muted}" Margin="0,5,0,0"
+                                           TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding Author}" FontSize="12" Foreground="{DynamicResource Theme.Text.Secondary}" HorizontalAlignment="Right" />
+                                <TextBlock Text="{Binding Date}" FontSize="12" Foreground="{DynamicResource Theme.Text.Muted}" Margin="0,4,0,0" HorizontalAlignment="Right" />
+                            </StackPanel>
                         </Grid>
                     </Button>
                 </DataTemplate></ItemsControl.ItemTemplate>

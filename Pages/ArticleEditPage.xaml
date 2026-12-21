@@ -11,67 +11,163 @@
         </Grid.RowDefinitions>
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,18">
             <Button Style="{StaticResource BackButtonStyle}" Click="Back_Click" Margin="0,0,12,0" VerticalAlignment="Center" />
-            <TextBlock Text="Создание статьи" FontSize="26" FontWeight="SemiBold" Foreground="#202633" VerticalAlignment="Center" />
+            <TextBlock x:Name="EditorHeading" Text="Создание статьи" FontSize="26" FontWeight="SemiBold" Foreground="#202633" VerticalAlignment="Center" />
         </StackPanel>
         <StackPanel Grid.Row="1" Margin="0,0,0,16">
             <TextBlock Text="Название статьи" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
-            <TextBox x:Name="TitleInput" Height="42" Padding="11" FontSize="14" Text="Новая статья"
+            <TextBox x:Name="TitleInput" Height="42" Padding="11" FontSize="14"
                      BorderBrush="#D9DEE8" Background="White" />
         </StackPanel>
         <Grid Grid.Row="2" MinHeight="320">
             <Grid.ColumnDefinitions><ColumnDefinition Width="2.1*" /><ColumnDefinition Width="300" /></Grid.ColumnDefinitions>
             <Grid Grid.Column="0" Margin="0,0,18,0">
-                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Text="Содержание" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
-                <RichTextBox x:Name="ArticleEditor" Grid.Row="1" MinHeight="280" Padding="14" FontSize="14"
-                             BorderBrush="#D9DEE8" Background="White" VerticalScrollBarVisibility="Auto" VerticalAlignment="Stretch">
-                    <FlowDocument><Paragraph /></FlowDocument>
-                </RichTextBox>
-                <CheckBox x:Name="FavoriteCheckBox" Grid.Row="2" Content="Добавить в избранное" Foreground="#4B5563"
-                          Background="#FFFFFF" BorderBrush="#6B7280" BorderThickness="1" Height="28"
-                          VerticalContentAlignment="Center" Margin="0,12,0,0">
-                    <CheckBox.Template>
-                        <ControlTemplate TargetType="CheckBox">
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Grid Width="18" Height="18" Margin="0,0,9,0">
-                                    <Border x:Name="CheckBoxBorder" Background="{TemplateBinding Background}"
-                                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-                                            CornerRadius="3" />
-                                    <Path x:Name="CheckMark" Data="M 3,9 L 7,13 L 15,4" Width="12" Height="12"
-                                          Stretch="Fill" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round"
-                                          StrokeEndLineCap="Round" Visibility="Collapsed" />
-                                </Grid>
-                                <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" RecognizesAccessKey="True" />
+                <Border Grid.Row="1" Grid.RowSpan="2" Background="{DynamicResource Theme.Editor.ContainerBackground}"
+                        BorderBrush="{DynamicResource Theme.Editor.ContainerBorder}" BorderThickness="1" CornerRadius="7" Padding="10">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,9">
+                            <Button x:Name="ImageSettingsButton" Content="⋮" DockPanel.Dock="Right" Click="MoreEditorActions_Click" Height="34" Width="40" Padding="0"
+                                    FontFamily="Segoe UI Symbol" FontSize="22" ToolTip="Дополнительные настройки"
+                                    Style="{StaticResource EditorToolbarButtonStyle}" Focusable="False" Tag="EditorToolbar">
+                            </Button>
+                            <WrapPanel DockPanel.Dock="Left">
+                            <ComboBox x:Name="FontSizeComboBox" Width="76" Height="34" Margin="0,0,6,0" ToolTip="Размер шрифта"
+                                      Style="{StaticResource EditorToolbarComboBoxStyle}"
+                                      PreviewMouseDown="EditorToolbar_PreviewMouseDown"
+                                      SelectionChanged="FontSize_SelectionChanged">
+                                <ComboBoxItem Content="10" /><ComboBoxItem Content="12" /><ComboBoxItem Content="14" />
+                                <ComboBoxItem Content="16" /><ComboBoxItem Content="18" /><ComboBoxItem Content="24" /><ComboBoxItem Content="32" />
+                            </ComboBox>
+                            <ComboBox x:Name="FontColorComboBox" Width="110" Height="34" Margin="0,0,6,0" ToolTip="Цвет текста"
+                                      Style="{StaticResource EditorToolbarComboBoxStyle}"
+                                      PreviewMouseDown="EditorToolbar_PreviewMouseDown"
+                                      SelectionChanged="FontColor_SelectionChanged">
+                                <ComboBoxItem Content="Базовый" Tag="Base" /><ComboBoxItem Content="Синий" Tag="#2457C5" />
+                                <ComboBoxItem Content="Красный" Tag="#C73535" /><ComboBoxItem Content="Зелёный" Tag="#287A45" />
+                            </ComboBox>
+                            <ToggleButton x:Name="BoldButton" Content="Ж" Click="Bold_Click" Width="36" Height="34" FontWeight="Bold" Margin="0,0,5,0"
+                                          ToolTip="Жирный" Style="{StaticResource EditorToolbarToggleButtonStyle}" Focusable="False" Tag="EditorToolbar" />
+                            <ToggleButton x:Name="ItalicButton" Content="К" Click="Italic_Click" Width="36" Height="34" FontStyle="Italic" Margin="0,0,5,0"
+                                          ToolTip="Курсив" Style="{StaticResource EditorToolbarToggleButtonStyle}" Focusable="False" Tag="EditorToolbar" />
+                            <ToggleButton x:Name="AlignLeftButton" Click="AlignLeft_Click" Width="36" Height="34" Margin="0,0,5,0"
+                                    ToolTip="По левому краю" Style="{StaticResource EditorToolbarToggleButtonStyle}" Focusable="False" Tag="EditorToolbar">
+                                <Path Data="M 2,2 H 18 M 2,6 H 13 M 2,10 H 18 M 2,14 H 11" Stroke="{DynamicResource Theme.Editor.ToolbarButtonForeground}"
+                                      StrokeThickness="1.5" Width="20" Height="18" />
+                            </ToggleButton>
+                            <ToggleButton x:Name="AlignCenterButton" Click="AlignCenter_Click" Width="36" Height="34" Margin="0,0,5,0"
+                                    ToolTip="По центру" Style="{StaticResource EditorToolbarToggleButtonStyle}" Focusable="False" Tag="EditorToolbar">
+                                <Path Data="M 2,2 H 18 M 5,6 H 15 M 2,10 H 18 M 6,14 H 14" Stroke="{DynamicResource Theme.Editor.ToolbarButtonForeground}"
+                                      StrokeThickness="1.5" Width="20" Height="18" />
+                            </ToggleButton>
+                            <ToggleButton x:Name="AlignRightButton" Click="AlignRight_Click" Width="36" Height="34" Margin="0,0,5,0"
+                                    ToolTip="По правому краю" Style="{StaticResource EditorToolbarToggleButtonStyle}" Focusable="False" Tag="EditorToolbar">
+                                <Path Data="M 2,2 H 18 M 7,6 H 18 M 2,10 H 18 M 9,14 H 18" Stroke="{DynamicResource Theme.Editor.ToolbarButtonForeground}"
+                                      StrokeThickness="1.5" Width="20" Height="18" />
+                            </ToggleButton>
+                            <Button x:Name="InsertActionsButton" Content="+" Click="MoreEditorActions_Click" Height="34" Width="40" Padding="0"
+                                    ToolTip="Список и изображение" Style="{StaticResource EditorToolbarButtonStyle}"
+                                    Focusable="False" Tag="EditorToolbar">
+                            </Button>
+                            </WrapPanel>
+                        </DockPanel>
+                        <RichTextBox x:Name="ArticleEditor" Grid.Row="1" MinHeight="260" Padding="12" FontSize="14"
+                                     BorderThickness="0" Background="{DynamicResource Theme.Editor.Background}"
+                                     Foreground="{DynamicResource Theme.Editor.Foreground}"
+                                     VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"
+                                     VerticalAlignment="Stretch" SelectionChanged="Editor_SelectionChanged">
+                            <FlowDocument PagePadding="0" Foreground="{DynamicResource Theme.Editor.Foreground}"><Paragraph Margin="0" /></FlowDocument>
+                        </RichTextBox>
+                    </Grid>
+                </Border>
+                <Popup x:Name="ImageSettingsPopup" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
+                    <Border Background="{DynamicResource PopupBackgroundBrush}" BorderBrush="{DynamicResource Theme.Border}"
+                            BorderThickness="1" CornerRadius="6" Padding="4">
+                        <StackPanel MinWidth="170">
+                            <Button x:Name="ImageSizeMenuButton" Content="Размер изображения    ›" Click="ToggleImageSizeOptions_Click"
+                                    Style="{StaticResource PopupMenuButtonStyle}" />
+                            <StackPanel x:Name="ImageSizeOptions" Visibility="Collapsed" Margin="10,0,0,0">
+                                <Button Content="240 px" Tag="240" Click="ImageSize_Click" Style="{StaticResource PopupMenuButtonStyle}" />
+                                <Button Content="360 px" Tag="360" Click="ImageSize_Click" Style="{StaticResource PopupMenuButtonStyle}" />
+                                <Button Content="✓ 480 px" Tag="480" Click="ImageSize_Click" Style="{StaticResource PopupMenuButtonStyle}" />
+                                <Button Content="640 px" Tag="640" Click="ImageSize_Click" Style="{StaticResource PopupMenuButtonStyle}" />
                             </StackPanel>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsChecked" Value="True">
-                                    <Setter TargetName="CheckBoxBorder" Property="Background" Value="#536FE5" />
-                                    <Setter TargetName="CheckBoxBorder" Property="BorderBrush" Value="#536FE5" />
-                                    <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
-                                </Trigger>
-                                <Trigger Property="IsEnabled" Value="False">
-                                    <Setter TargetName="CheckBoxBorder" Property="Opacity" Value="0.55" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </CheckBox.Template>
-                </CheckBox>
+                        </StackPanel>
+                    </Border>
+                </Popup>
+                <Popup x:Name="InsertActionsPopup" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
+                    <Border Background="{DynamicResource PopupBackgroundBrush}" BorderBrush="{DynamicResource Theme.Border}"
+                            BorderThickness="1" CornerRadius="6" Padding="4">
+                        <StackPanel MinWidth="190">
+                            <Button Content="Маркированный список" Click="Bullets_Click" Style="{StaticResource PopupMenuButtonStyle}"
+                                    PreviewMouseDown="EditorToolbar_PreviewMouseDown" />
+                            <Button Content="Вставить изображение" Click="InsertImage_Click" Style="{StaticResource PopupMenuButtonStyle}"
+                                    PreviewMouseDown="EditorToolbar_PreviewMouseDown" />
+                        </StackPanel>
+                    </Border>
+                </Popup>
+                <CheckBox x:Name="FavoriteCheckBox" Grid.Row="3" Content="Добавить в избранное"
+                          Style="{StaticResource FavoriteCheckBoxStyle}" Margin="0,12,0,0" />
             </Grid>
             <Border Grid.Column="1" Background="White" BorderBrush="#E3E7EE" BorderThickness="1" CornerRadius="8" Padding="20" Panel.ZIndex="5">
                 <StackPanel>
                     <TextBlock Text="Параметры статьи" FontSize="17" FontWeight="SemiBold" Foreground="#202633" Margin="0,0,0,18" />
                     <TextBlock Text="Раздел" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
-                    <ComboBox x:Name="SectionComboBox" Height="40" Padding="8" Background="White" BorderBrush="#D9DEE8" Margin="0,0,0,16" Panel.ZIndex="10"
-                              ItemContainerStyle="{StaticResource PopupComboBoxItemStyle}" />
-                    <TextBlock Text="Статус" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
-                    <ComboBox x:Name="StatusComboBox" Height="40" Padding="8" Background="White" BorderBrush="#D9DEE8" Margin="0,0,0,16" Panel.ZIndex="10"
-                              ItemContainerStyle="{StaticResource PopupComboBoxItemStyle}">
-                        <ComboBoxItem Content="Черновик" />
-                        <ComboBoxItem Content="Опубликована" />
-                        <ComboBoxItem Content="Архивирована" />
+                    <ComboBox x:Name="SectionComboBox" Height="40" Margin="0,0,0,16" Panel.ZIndex="10">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding SectionName}" Foreground="{DynamicResource Theme.Text.Primary}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
                     </ComboBox>
-                    <Button Content="Прикрепить файл" Click="AttachFile_Click" Height="40" Padding="14,0"
+                    <TextBlock Text="Статус" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
+                    <ComboBox x:Name="StatusComboBox" Height="40" Margin="0,0,0,16" Panel.ZIndex="10">
+                        <ComboBoxItem Content="Черновик" Tag="Draft" />
+                        <ComboBoxItem Content="Опубликована" Tag="Published" />
+                        <ComboBoxItem Content="Архивирована" Tag="Archived" />
+                    </ComboBox>
+                    <TextBlock Text="Описание" FontSize="14" Foreground="#4B5563" Margin="0,0,0,6" />
+                    <TextBox x:Name="ChangeDescriptionInput" Height="40" Padding="8" BorderBrush="#D9DEE8" Margin="0,0,0,16" />
+                    <Button Content="Прикрепить файлы" Click="AttachFile_Click" Height="40" Padding="14,0"
                             HorizontalAlignment="Left" Background="#F0F3FF" Foreground="#536FE5" BorderThickness="0" />
+                    <TextBlock Text="Прикрепленные файлы" FontSize="14" Foreground="#4B5563" Margin="0,16,0,6" />
+                    <ItemsControl x:Name="ExistingAttachmentsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding FileName}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Content="Удалить" Tag="{Binding}" Click="RemoveAttachment_Click"
+                                            Height="25" Padding="7,1" FontSize="11" Margin="6,0,0,0" VerticalAlignment="Center"
+                                            Background="{DynamicResource Theme.Danger.Background}" Foreground="{DynamicResource Theme.Danger.Text}"
+                                            BorderBrush="{DynamicResource Theme.Danger.Border}" BorderThickness="1" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <ListBox x:Name="PendingAttachmentsList" MaxHeight="110" Margin="0,4,0,0"
+                             Background="Transparent" BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Content="Убрать" Tag="{Binding}" Click="RemovePendingAttachment_Click"
+                                            Height="25" Padding="7,1" FontSize="11" Margin="6,0,0,0" VerticalAlignment="Center"
+                                            Style="{StaticResource DangerActionButtonStyle}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
                 </StackPanel>
             </Border>
         </Grid>
@@ -79,7 +175,7 @@
             <Button Content="Отмена" Click="Cancel_Click" Height="40" Padding="18,0" Margin="0,0,8,0"
                     Background="White" BorderBrush="#D9DEE8" />
             <Button Content="Сохранить" Click="Save_Click" Height="40" Padding="22,0"
-                    Background="#536FE5" Foreground="White" BorderThickness="0" />
+                    Style="{StaticResource PrimaryActionButtonStyle}" />
         </StackPanel>
     </Grid>
 </Page>

@@ -1,6 +1,5 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using Kursach.Models;
 
 namespace Kursach.Windows
 {
@@ -22,8 +21,17 @@ namespace Kursach.Windows
                 MessageBox.Show("Укажите название комнаты.", "Создание комнаты", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-            _main.Rooms.Add(new DemoRoom { Name = name, Description = DescriptionInput.Text.Trim(), MemberCount = 1, ArticleCount = 0 });
-            _main.CloseDialog();
+            if (_main.CurrentUser is null) return;
+            try
+            {
+                _main.CurrentRoom = _main.Data.CreateRoom(_main.CurrentUser.UserId, name, DescriptionInput.Text);
+                _main.ReloadRooms();
+                _main.CloseDialog();
+            }
+            catch (InvalidOperationException exception)
+            {
+                MessageBox.Show(exception.Message, "Создание комнаты", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e) => _main.CloseDialog();

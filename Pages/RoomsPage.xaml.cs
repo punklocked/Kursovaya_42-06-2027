@@ -13,6 +13,7 @@ namespace Kursach.Pages
         {
             InitializeComponent();
             _main = main;
+            _main.ReloadRooms();
             RoomsList.ItemsSource = _main.Rooms;
         }
 
@@ -22,9 +23,10 @@ namespace Kursach.Pages
 
         private void OpenRoom_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button { Tag: DemoRoom room })
+            if (sender is Button { Tag: RoomListItem room })
             {
-                _main.CurrentRoomName = room.Name;
+                _main.CurrentRoom = room.Room;
+                _main.CurrentSection = null;
                 _main.NavigateTo("RoomPage");
             }
         }

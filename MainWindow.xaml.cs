@@ -1,9 +1,11 @@
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using Kursach.Models;
 using Kursach.Pages;
+using Kursach.Services;
 using Kursach.Windows;
 
 namespace Kursach
@@ -15,47 +17,50 @@ namespace Kursach
         private readonly List<(Button Button, string Route)> _navigationButtons = [];
         private readonly Stack<string> _routeHistory = new();
 
-        public ObservableCollection<DemoRoom> Rooms { get; } = new()
-        {
-            new DemoRoom { Name = "Разработка ПО", Description = "Материалы по разработке программного обеспечения", MemberCount = 8, ArticleCount = 24 },
-            new DemoRoom { Name = "Команда проекта", Description = "Документация и рабочие материалы команды", MemberCount = 6, ArticleCount = 18 },
-            new DemoRoom { Name = "База знаний", Description = "Инструкции, заметки и полезные материалы", MemberCount = 12, ArticleCount = 32 },
-            new DemoRoom { Name = "Учебные материалы", Description = "Курсы и заметки по разработке", MemberCount = 5, ArticleCount = 11 },
-            new DemoRoom { Name = "Внутренние сервисы", Description = "Руководства по внутренним инструментам", MemberCount = 9, ArticleCount = 16 },
-            new DemoRoom { Name = "Новые идеи", Description = "Обсуждения и предложения команды", MemberCount = 4, ArticleCount = 7 }
-        };
-        public ObservableCollection<string> Sections { get; } = new() { "Frontend", "Backend", "Разное" };
-        public ObservableCollection<DemoArticle> Articles { get; } = new()
-        {
-            new DemoArticle { Title = "Дизайн шапки сайта", Summary = "HTML/CSS шапки сайта.", Section = "Frontend", IsFavorite = true, Content = "Использованные элементы :\n<nav> - навигационное меню;\n<ul> - блок с элементами в виде списка;\n<li> - элементы в виде списка;\n<a> - ссылки внутри текста и элементов.\n\nИспользованные цвета:\n#111827 - почти чёрный;\n#1F2937 - тёмно-серый;\n#0D0D0D - угольный." },
-            new DemoArticle { Title = "Дизайн футера сайта", Summary = "HTML/CSS футера сайта.", Section = "Frontend" },
-            new DemoArticle { Title = "Дизайн элементов управления сайта", Summary = "HTML/CSS элементов управления.", Section = "Frontend" },
-            new DemoArticle { Title = "Настройка серверной части", Summary = "Руководство по настройке backend.", Section = "Backend" }
-        };
-        public ObservableCollection<DemoMember> Members { get; } = new()
-        {
-            new DemoMember { Name = "Иван Иванов", Role = "Администратор" },
-            new DemoMember { Name = "Мария Петрова", Role = "Автор" },
-            new DemoMember { Name = "Алексей Смирнов", Role = "Пользователь" },
-            new DemoMember { Name = "Елена Кузнецова", Role = "Пользователь" }
-        };
-        public string CurrentRoomName { get; set; } = "Разработка ПО";
-        public DemoArticle? CurrentArticle { get; set; }
-        public string CurrentSection { get; set; } = "Frontend";
+        public KnowledgeBaseService Data { get; } = new();
+        public ObservableCollection<RoomListItem> Rooms { get; } = [];
+        public ObservableCollection<Section> Sections { get; } = [];
+        public ObservableCollection<ArticleListItem> Articles { get; } = [];
+        public ObservableCollection<RoomMemberListItem> Members { get; } = [];
+        public ObservableCollection<Role> AssignableRoles { get; } = [];
+        public User? CurrentUser { get; set; }
+        public Room? CurrentRoom { get; set; }
+        public Article? CurrentArticle { get; set; }
+        public Section? CurrentSection { get; set; }
+        public bool IsArticleOpenedFromLibrary { get; set; }
+        public ArticleVersion? PreviewVersion { get; set; }
         public bool IsCreatingArticle { get; set; }
         public bool IsDarkTheme { get; private set; } = true;
 
         public MainWindow()
         {
             InitializeComponent();
-            CurrentArticle = Articles[0];
+            Data.Initialize();
             NavigateTo("LoginPage");
+        }
+
+        public void ReloadRooms()
+        {
+            Rooms.Clear();
+            if (CurrentUser is null) return;
+            foreach (var room in Data.GetRooms(CurrentUser.UserId))
+                Rooms.Add(room);
+        }
+
+        public void ReloadSections()
+        {
+            Sections.Clear();
+            if (CurrentUser is null || CurrentRoom is null) return;
+            foreach (var section in Data.GetSections(CurrentUser.UserId, CurrentRoom.RoomId))
+                Sections.Add(section);
         }
 
         public void NavigateTo(string route) => NavigateTo(route, true);
 
-        private void NavigateTo(string route, bool recordHistory)
+        public void NavigateTo(string route, bool recordHistory)
         {
+            if (route is not ("LoginPage" or "RegistrationPage") && CurrentUser is null)
+                route = "LoginPage";
             if (recordHistory && route != _currentRoute)
                 _routeHistory.Push(_currentRoute);
             _currentRoute = route;
@@ -73,7 +78,6 @@ namespace Kursach
                 ApplyThemeToVisualTree(authenticationPage);
                 return;
             }
-
             if (_pageFrame is null)
                 BuildApplicationShell();
 
@@ -81,6 +85,7 @@ namespace Kursach
             {
                 "RoomsPage" => new RoomsPage(this),
                 "RoomPage" => new RoomPage(this),
+                "RoomManagementPage" => new RoomManagementPage(this),
                 "MyArticlesPage" => new MyArticlesPage(this),
                 "FavoritesPage" => new FavoritesPage(this),
                 "ArticlePage" => new ArticlePage(this),
@@ -99,6 +104,43 @@ namespace Kursach
         {
             var previousRoute = _routeHistory.Count > 0 ? _routeHistory.Pop() : "RoomsPage";
             NavigateTo(previousRoute, false);
+        }
+
+        public void NavigateToAfterArticleEdit(bool wasEditingExistingArticle)
+        {
+            if (wasEditingExistingArticle && _routeHistory.Count > 0 && _routeHistory.Peek() == "ArticlePage")
+                _routeHistory.Pop();
+            NavigateTo("ArticlePage", false);
+        }
+
+        public void NavigateReplacingCurrent(string route)
+        {
+            if (_routeHistory.Count > 0 && _routeHistory.Peek() == route)
+                _routeHistory.Pop();
+            NavigateTo(route, false);
+        }
+
+        public void NavigateToRoomsAfterRoomExit()
+        {
+            _routeHistory.Clear();
+            NavigateTo("RoomsPage", false);
+        }
+
+        public void SignOut()
+        {
+            CurrentUser = null;
+            CurrentRoom = null;
+            CurrentArticle = null;
+            CurrentSection = null;
+            _routeHistory.Clear();
+            NavigateTo("LoginPage", false);
+        }
+
+        public void BeginAuthenticatedSession()
+        {
+            _routeHistory.Clear();
+            ReloadRooms();
+            NavigateTo("RoomsPage", false);
         }
 
         private void BuildApplicationShell()
@@ -190,13 +232,13 @@ namespace Kursach
         {
             if (root is Page page)
                 page.Background = MapThemeBrush(page.Background);
-            if (root is Control control)
+            if (root is Control control and not ListBoxItem)
             {
                 control.Background = MapThemeBrush(control.Background);
                 control.Foreground = MapThemeBrush(control.Foreground, true);
                 control.BorderBrush = MapThemeBrush(control.BorderBrush);
             }
-            if (root is Border border)
+            if (root is Border border && border.TemplatedParent is not Control)
             {
                 border.Background = MapThemeBrush(border.Background);
                 border.BorderBrush = MapThemeBrush(border.BorderBrush);
@@ -205,6 +247,30 @@ namespace Kursach
                 panel.Background = MapThemeBrush(panel.Background);
             if (root is TextBlock textBlock)
                 textBlock.Foreground = MapThemeBrush(textBlock.Foreground, true);
+            if (root is RichTextBox { Name: "ArticleEditor" } articleEditor)
+            {
+                articleEditor.SetResourceReference(Control.BackgroundProperty, "Theme.Editor.Background");
+                articleEditor.SetResourceReference(Control.ForegroundProperty, "Theme.Editor.Foreground");
+                articleEditor.Document.Background = articleEditor.Background;
+                articleEditor.Document.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "Theme.Editor.Foreground");
+                return;
+            }
+            if (root is RichTextBox { Name: "ArticleContent" } articleContent)
+            {
+                articleContent.SetResourceReference(Control.ForegroundProperty, "Theme.Editor.Foreground");
+                articleContent.Document.ClearValue(System.Windows.Documents.TextElement.BackgroundProperty);
+                articleContent.Document.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "Theme.Editor.Foreground");
+                return;
+            }
+            if (root is Button { Tag: "EditorToolbar" } editorToolbarButton)
+            {
+                editorToolbarButton.SetResourceReference(Control.BackgroundProperty, "Theme.Editor.ToolbarButtonBackground");
+                editorToolbarButton.SetResourceReference(Control.ForegroundProperty, "Theme.Editor.ToolbarButtonForeground");
+                editorToolbarButton.SetResourceReference(Control.BorderBrushProperty, "Theme.Editor.ToolbarButtonBorder");
+                return;
+            }
+            if (root is ToggleButton { Tag: "EditorToolbar" })
+                return;
 
             if (root is not Visual && root is not System.Windows.Media.Media3D.Visual3D) return;
             for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
@@ -245,19 +311,23 @@ namespace Kursach
 
         public void CloseDialog() => RootDialogHost.IsOpen = false;
 
-        public void CreateArticle(DemoArticle article)
-        {
-            if (IsCreatingArticle)
-                Articles.Insert(0, article);
-            CurrentArticle = article;
-            IsCreatingArticle = false;
-        }
-
-        public void DeleteArticle(DemoArticle article) => Articles.Remove(article);
-
         public void StartNewArticle()
         {
-            CurrentArticle = new DemoArticle { Title = "Новая статья", Section = CurrentSection, Status = "Черновик" };
+            if (CurrentUser is null)
+                throw new InvalidOperationException("Сначала войдите в приложение.");
+            if (CurrentRoom is null)
+            {
+                var firstRoom = Data.GetRooms(CurrentUser.UserId).FirstOrDefault();
+                if (firstRoom is null)
+                    throw new InvalidOperationException("Сначала создайте комнату или присоединитесь к существующей.");
+                CurrentRoom = firstRoom.Room;
+                ReloadSections();
+            }
+            CurrentSection ??= Sections.FirstOrDefault();
+            if (CurrentSection is null)
+                throw new InvalidOperationException("В выбранной комнате нет разделов, в которых можно создать статью.");
+            CurrentArticle = null;
+            PreviewVersion = null;
             IsCreatingArticle = true;
             NavigateTo("ArticleEditPage");
         }
@@ -283,7 +353,7 @@ namespace Kursach
             var route = _currentRoute;
             _pageFrame = null;
             BuildApplicationShell();
-            NavigateTo(route);
+            NavigateTo(route, false);
         }
 
         private static SolidColorBrush Brush(string color) => new((Color)ColorConverter.ConvertFromString(color)!);

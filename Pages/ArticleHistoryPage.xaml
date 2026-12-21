@@ -7,14 +7,15 @@
             <Button Style="{StaticResource BackButtonStyle}" Click="Back_Click" Margin="0,0,12,0" VerticalAlignment="Center" />
             <TextBlock Text="История версий" FontSize="26" FontWeight="SemiBold" Foreground="#202633" VerticalAlignment="Center" />
         </StackPanel>
-        <TextBlock x:Name="ArticleTitle" Text="Дизайн шапки сайта" FontSize="14" Foreground="#778196" Margin="0,5,0,20" />
+        <TextBlock x:Name="ArticleTitle" FontSize="14" Foreground="#778196" Margin="0,5,0,20" />
         <ItemsControl x:Name="VersionsList">
             <ItemsControl.ItemTemplate><DataTemplate>
                 <Border Background="White" BorderBrush="#E3E7EE" BorderThickness="1" CornerRadius="7" Padding="18" Margin="0,0,0,10">
                     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <StackPanel><TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="#202633" />
-                            <TextBlock Text="{Binding Summary}" FontSize="13" Foreground="#778196" Margin="0,5,0,0" /></StackPanel>
-                        <Button Grid.Column="1" Content="Просмотреть" Tag="{Binding}" Click="ViewVersion_Click" Padding="14,7"
+                            <TextBlock Text="{Binding ChangeDescription}" FontSize="13" Foreground="#778196" Margin="0,5,0,0" />
+                            <TextBlock Text="{Binding ChangedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}" FontSize="12" Foreground="#8992A2" Margin="0,4,0,0" /></StackPanel>
+                        <Button Grid.Column="1" Content="Просмотреть" Tag="{Binding}" Click="ViewVersion_Click" Height="30" MinHeight="0" Padding="12,4"
                                 Background="#F0F3FF" Foreground="#536FE5" BorderThickness="0" />
                     </Grid>
                 </Border>

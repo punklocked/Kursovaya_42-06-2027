@@ -21,8 +21,18 @@ namespace Kursach.Windows
                 MessageBox.Show("Укажите название раздела.", "Создание раздела", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-            _main.Sections.Add(section);
-            _main.CloseDialog();
+            if (_main.CurrentUser is null || _main.CurrentRoom is null) return;
+            try
+            {
+                _main.CurrentSection = _main.Data.CreateSection(_main.CurrentUser.UserId, _main.CurrentRoom.RoomId, section);
+                _main.ReloadSections();
+                _main.CurrentSection = _main.Sections.FirstOrDefault(item => item.SectionName == section);
+                _main.CloseDialog();
+            }
+            catch (InvalidOperationException exception)
+            {
+                MessageBox.Show(exception.Message, "Создание раздела", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e) => _main.CloseDialog();

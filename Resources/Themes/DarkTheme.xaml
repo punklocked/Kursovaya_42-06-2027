@@ -9,10 +9,25 @@
     <SolidColorBrush x:Key="Theme.Text.Muted" Color="#A6ADBB" />
     <SolidColorBrush x:Key="Theme.Border" Color="#343A46" />
     <SolidColorBrush x:Key="Theme.OnAccent" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Theme.Button.PrimaryBackground" Color="#536FE5" />
+    <SolidColorBrush x:Key="Theme.Button.PrimaryForeground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Theme.Button.PrimaryBorder" Color="#536FE5" />
     <SolidColorBrush x:Key="Theme.Danger.Background" Color="#34272A" />
     <SolidColorBrush x:Key="Theme.Danger.Text" Color="#F2A5A5" />
     <SolidColorBrush x:Key="Theme.Danger.Border" Color="#744444" />
-    <SolidColorBrush x:Key="PopupBackgroundBrush" Color="#222731" />
+    <SolidColorBrush x:Key="Theme.Editor.ContainerBackground" Color="#343A43" />
+    <SolidColorBrush x:Key="Theme.Editor.ContainerBorder" Color="#4B525E" />
+    <SolidColorBrush x:Key="Theme.Editor.Background" Color="#414750" />
+    <SolidColorBrush x:Key="Theme.Editor.Foreground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Theme.Editor.ComboBackground" Color="#4A505B" />
+    <SolidColorBrush x:Key="Theme.Editor.ComboForeground" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="Theme.Editor.ComboBorder" Color="#666E7A" />
+    <SolidColorBrush x:Key="Theme.Editor.ToolbarButtonBackground" Color="#515762" />
+    <SolidColorBrush x:Key="Theme.Editor.ToolbarButtonForeground" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="Theme.Editor.ToolbarButtonBorder" Color="#686F7B" />
+    <SolidColorBrush x:Key="Theme.Editor.ToolbarButtonActiveBackground" Color="#303B50" />
+    <SolidColorBrush x:Key="Theme.Editor.ToolbarButtonActiveBorder" Color="#536FE5" />
+    <SolidColorBrush x:Key="PopupBackgroundBrush" Color="#414750" />
     <SolidColorBrush x:Key="PopupForegroundBrush" Color="#F3F4F6" />
-    <SolidColorBrush x:Key="PopupHighlightBrush" Color="#303B50" />
+    <SolidColorBrush x:Key="PopupHighlightBrush" Color="#596272" />
 </ResourceDictionary>

@@ -8,17 +8,28 @@
             <StackPanel>
                 <TextBlock Text="Профиль" FontSize="18" FontWeight="SemiBold" Foreground="#202633" Margin="0,0,0,16" />
                 <TextBlock Text="Логин" FontSize="13" Foreground="#778196" />
-                <TextBox x:Name="LoginInput" Text="ivan.ivanov" Height="40" Padding="10" Margin="0,5,0,12" BorderBrush="#D9DEE8" />
+                <TextBox x:Name="LoginInput" Height="40" Padding="10" Margin="0,5,0,12" CaretBrush="{DynamicResource Theme.Text.Primary}" BorderBrush="#D9DEE8" />
                 <TextBlock Text="Почта" FontSize="13" Foreground="#778196" />
-                <TextBox x:Name="EmailInput" Text="ivan@example.com" Height="40" Padding="10" Margin="0,5,0,12" BorderBrush="#D9DEE8" />
+                <TextBox x:Name="EmailInput" Height="40" Padding="10" Margin="0,5,0,12" CaretBrush="{DynamicResource Theme.Text.Primary}" BorderBrush="#D9DEE8" />
                 <Button Content="Сохранить изменения" Click="SaveProfile_Click" HorizontalAlignment="Left" Height="38" Padding="14,0"
-                        Background="#536FE5" Foreground="White" BorderThickness="0" />
+                        Style="{StaticResource PrimaryActionButtonStyle}" />
             </StackPanel>
         </Border>
         <Border Background="White" BorderBrush="#E3E7EE" BorderThickness="1" CornerRadius="8" Padding="22">
             <StackPanel>
-                <TextBlock Text="Оформление" FontSize="18" FontWeight="SemiBold" Foreground="#202633" />
-                <CheckBox x:Name="DarkThemeCheckBox" Content="Тёмная тема" IsChecked="True" Checked="Theme_Changed" Unchecked="Theme_Changed" Foreground="#4B5563" />
+                <TextBlock Text="Оформление" FontSize="18" FontWeight="SemiBold" Foreground="#202633" Margin="0,0,0,14" />
+                <DockPanel LastChildFill="False">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Тема приложения" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Theme.Text.Primary}" />
+                        <TextBlock Text="Выберите светлое или тёмное оформление" FontSize="12" Foreground="{DynamicResource Theme.Text.Muted}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <ComboBox x:Name="ThemeComboBox" DockPanel.Dock="Right" Width="155" Height="40" Margin="24,0,0,0"
+                              SelectedValuePath="Tag" SelectionChanged="Theme_Changed"
+                              >
+                        <ComboBoxItem Content="Тёмная" Tag="Dark" />
+                        <ComboBoxItem Content="Светлая" Tag="Light" />
+                    </ComboBox>
+                </DockPanel>
             </StackPanel>
         </Border>
         <Border Background="White" BorderBrush="#E3E7EE" BorderThickness="1" CornerRadius="8" Padding="22" Margin="0,14,0,0">

@@ -1,6 +1,5 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using Kursach.Models;
 
 namespace Kursach.Windows
 {
@@ -19,23 +18,36 @@ namespace Kursach.Windows
 
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
-            if (_target == "комнату")
+            if (_main.CurrentUser is null)
+                return;
+            try
             {
-                var room = _main.Rooms.FirstOrDefault(item => item.Name == _main.CurrentRoomName);
-                if (room is not null) _main.Rooms.Remove(room);
-                _main.NavigateTo("RoomsPage");
+                if (_target == "комнату" && _main.CurrentRoom is not null)
+                {
+                    _main.Data.DeleteRoom(_main.CurrentUser.UserId, _main.CurrentRoom.RoomId);
+                    _main.CurrentRoom = null;
+                    _main.ReloadRooms();
+                    _main.NavigateToRoomsAfterRoomExit();
+                }
+                else if (_target == "раздел" && _main.CurrentRoom is not null && _main.CurrentSection is not null)
+                {
+                    _main.Data.DeleteSection(_main.CurrentUser.UserId, _main.CurrentRoom.RoomId, _main.CurrentSection.SectionId);
+                    _main.CurrentSection = null;
+                    _main.ReloadSections();
+                    _main.NavigateReplacingCurrent("RoomPage");
+                }
+                else if (_target == "статью" && _main.CurrentArticle is not null)
+                {
+                    _main.Data.DeleteArticle(_main.CurrentUser.UserId, _main.CurrentArticle.ArticleId);
+                    _main.CurrentArticle = null;
+                    _main.NavigateReplacingCurrent("RoomPage");
+                }
+                _main.CloseDialog();
             }
-            else if (_target == "раздел")
+            catch (InvalidOperationException exception)
             {
-                if (_main.Sections.Contains(_main.CurrentSection)) _main.Sections.Remove(_main.CurrentSection);
-                _main.NavigateTo("RoomPage");
+                MessageBox.Show(exception.Message, "Удаление", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
-            else if (_target == "статью" && _main.CurrentArticle is DemoArticle article)
-            {
-                _main.DeleteArticle(article);
-                _main.NavigateTo("RoomPage");
-            }
-            _main.CloseDialog();
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e) => _main.CloseDialog();
