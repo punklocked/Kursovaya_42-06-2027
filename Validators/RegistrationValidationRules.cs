@@ -67,6 +67,14 @@ public sealed class PasswordValidationRule : RegistrationFieldValidationRule
     protected override string? ValidateValue(string? value) => RegistrationValidation.ValidatePassword(value);
 }
 
+public sealed class RequiredFieldValidationRule : RegistrationFieldValidationRule
+{
+    public string ErrorMessage { get; set; } = "Поле обязательно для заполнения";
+
+    protected override string? ValidateValue(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? ErrorMessage : null;
+}
+
 public sealed class PasswordConfirmationValidationRule : RegistrationFieldValidationRule
 {
     public string ExpectedPassword { get; set; } = string.Empty;

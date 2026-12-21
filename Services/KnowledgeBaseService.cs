@@ -33,6 +33,21 @@ public sealed class KnowledgeBaseService
         db.SaveChanges();
     }
 
+    public void ChangePassword(int userId, string currentPassword, string newPassword)
+    {
+        if (RegistrationValidation.ValidatePassword(newPassword) is { } passwordError)
+            throw new InvalidOperationException(passwordError);
+
+        using var db = CreateContext();
+        var user = db.Users.SingleOrDefault(candidate => candidate.UserId == userId)
+            ?? throw new InvalidOperationException("Пользователь не найден.");
+        if (!VerifyPassword(currentPassword, user.PasswordHash))
+            throw new InvalidOperationException("Текущий пароль указан неверно.");
+
+        user.PasswordHash = HashPassword(newPassword);
+        db.SaveChanges();
+    }
+
     public Room GetRoom(int userId, int roomId)
     {
         using var db = CreateContext();
@@ -126,7 +141,7 @@ public sealed class KnowledgeBaseService
         name = name.Trim();
         description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
         if (name.Length is 0 or > 100 || description?.Length > 500)
-            throw new InvalidOperationException("Название комнаты должно быть до 100 символов, описание — до 500 символов.");
+            throw new InvalidOperationException("Название комнаты должно быть до 100 символов, описание - до 500 символов.");
         using var db = CreateContext();
         var adminRole = GetRole(db, "Administrator");
         var room = new Room

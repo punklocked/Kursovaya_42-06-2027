@@ -6,8 +6,6 @@
     <Page.Resources>
         <validators:LoginValidationRule x:Key="LoginRule" ValidatesOnTargetUpdated="True" />
         <validators:EmailValidationRule x:Key="EmailRule" ValidatesOnTargetUpdated="True" />
-        <validators:PasswordValidationRule x:Key="PasswordRule" ValidatesOnTargetUpdated="True" />
-        <validators:PasswordConfirmationValidationRule x:Key="PasswordConfirmationRule" ValidatesOnTargetUpdated="True" />
     </Page.Resources>
     <Grid>
         <Border Width="430" Padding="38" Background="White" CornerRadius="8"
@@ -58,39 +56,13 @@
                 <TextBlock Text="Пароль" FontSize="14" Foreground="#4B5563" Margin="0,0,0,5" />
                 <PasswordBox x:Name="PasswordInput" Height="40" Padding="10" Margin="0,0,0,2"
                              CaretBrush="{DynamicResource Theme.Text.Primary}" BorderBrush="#D1D5DB"
-                             Validation.ErrorTemplate="{x:Null}" PasswordChanged="PasswordInput_PasswordChanged">
-                    <validators:PasswordBoxBinding.Password>
-                        <Binding Path="Password" UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
-                                <StaticResource ResourceKey="PasswordRule" />
-                            </Binding.ValidationRules>
-                        </Binding>
-                    </validators:PasswordBoxBinding.Password>
-                </PasswordBox>
-                <ItemsControl ItemsSource="{Binding ElementName=PasswordInput, Path=(Validation.Errors)}"
-                              Foreground="#C73535" FontSize="11" Margin="0,0,0,8">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate><TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap" Foreground="#C73535" /></DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                             PasswordChanged="PasswordInput_PasswordChanged" />
+                <TextBlock x:Name="PasswordValidationText" Foreground="#C73535" FontSize="11" Margin="0,0,0,8" />
                 <TextBlock Text="Подтвердите пароль" FontSize="14" Foreground="#4B5563" Margin="0,0,0,5" />
                 <PasswordBox x:Name="ConfirmPasswordInput" Height="40" Padding="10" Margin="0,0,0,2"
                              CaretBrush="{DynamicResource Theme.Text.Primary}" BorderBrush="#D1D5DB"
-                             Validation.ErrorTemplate="{x:Null}" PasswordChanged="ConfirmPasswordInput_PasswordChanged">
-                    <validators:PasswordBoxBinding.Password>
-                        <Binding Path="PasswordConfirmation" UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
-                                <StaticResource ResourceKey="PasswordConfirmationRule" />
-                            </Binding.ValidationRules>
-                        </Binding>
-                    </validators:PasswordBoxBinding.Password>
-                </PasswordBox>
-                <ItemsControl ItemsSource="{Binding ElementName=ConfirmPasswordInput, Path=(Validation.Errors)}"
-                              Foreground="#C73535" FontSize="11" Margin="0,0,0,12">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate><TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap" Foreground="#C73535" /></DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                             PasswordChanged="ConfirmPasswordInput_PasswordChanged" />
+                <TextBlock x:Name="ConfirmPasswordValidationText" Foreground="#C73535" FontSize="11" Margin="0,0,0,12" />
                 <Button Content="Зарегистрироваться" Height="44" FontSize="14" Click="Register_Click"
                         Style="{StaticResource PrimaryActionButtonStyle}" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
